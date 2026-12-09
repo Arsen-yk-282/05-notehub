@@ -1,0 +1,2 @@
+.wrapper { height: 43px; width: min(300px, 36vw); display: flex; align-items: center; gap: 9px; padding: 0 13px; border: 1px solid #e6e5ec; border-radius: 10px; background: #fafafd; color: #8d8b99; }.wrapper:focus-within { border-color: #9c91ed; box-shadow: 0 0 0 3px #6656d914; }.icon { font-size: 23px; line-height: 1; }.input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #25252b; font-size: 13px; }.input::placeholder { color: #a2a1ab; }
+@media (max-width: 650px) { .wrapper { width: 100%; } }
