@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Note } from '../../types/note';
 import { deleteNote } from '../../services/noteService';
-import css from './NoteList.module.css';
+import listCss from './NoteList.module.css';
+import itemCss from '../NoteItem/NoteItem.module.css';
 
 interface NoteListProps {
   notes: Note[];
@@ -27,19 +28,21 @@ export default function NoteList({ notes }: NoteListProps) {
   if (notes.length === 0) return null;
 
   return (
-    <ul className={css.list}>
+    <ul className={listCss.list}>
       {notes.map((note) => (
-        <li className={css.card} key={note.id}>
-          <div className={css.topLine}>
-            <span className={`${css.tag} ${css[note.tag]}`}>{tagLabels[note.tag]}</span>
-            <span className={css.dot} aria-hidden="true">•••</span>
+        <li className={itemCss.card} key={note.id}>
+          <div className={itemCss.topLine}>
+            <span className={`${itemCss.tag} ${itemCss[note.tag]}`}>{tagLabels[note.tag]}</span>
+            <span className={itemCss.dot} aria-hidden="true">•••</span>
           </div>
-          <h2 className={css.title}>{note.title}</h2>
-          <p className={css.content}>{note.content}</p>
-          <div className={css.footer}>
-            <span className={css.date}>{note.createdAt ? new Date(note.createdAt).toLocaleDateString('uk-UA') : 'Нотатка'}</span>
+          <h2 className={itemCss.title}>{note.title}</h2>
+          <p className={itemCss.content}>{note.content}</p>
+          <div className={itemCss.footer}>
+            <span className={itemCss.date}>
+              {new Date(note.createdAt).toLocaleDateString('uk-UA')}
+            </span>
             <button
-              className={css.deleteButton}
+              className={itemCss.deleteButton}
               type="button"
               onClick={() => deleteMutation.mutate(note.id)}
               disabled={deleteMutation.isPending && deleteMutation.variables === note.id}
@@ -47,7 +50,9 @@ export default function NoteList({ notes }: NoteListProps) {
               {deleteMutation.isPending && deleteMutation.variables === note.id ? 'Видалення…' : 'Видалити'}
             </button>
           </div>
-          {deleteMutation.isError && deleteMutation.variables === note.id && <p role="alert">Не вдалося видалити нотатку. Спробуйте ще раз.</p>}
+          {deleteMutation.isError && deleteMutation.variables === note.id && (
+            <p role="alert">Не вдалося видалити нотатку. Спробуйте ще раз.</p>
+          )}
         </li>
       ))}
     </ul>
