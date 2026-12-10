@@ -1,5 +1,16 @@
 import axios from 'axios';
-import type { CreateNotePayload, FetchNotesParams, FetchNotesResponse, Note } from '../types/note';
+import type { CreateNotePayload, Note } from '../types/note';
+
+export interface FetchNotesResponse {
+  notes: Note[];
+  totalPages: number;
+}
+
+export interface FetchNotesParams {
+  page: number;
+  perPage: number;
+  search?: string;
+}
 
 const api = axios.create({
   baseURL: 'https://notehub-public.goit.study/api',
